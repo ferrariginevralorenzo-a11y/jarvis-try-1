@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="#05090F">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="32dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Impostazioni" android:textColor="#E8F4FB" android:textSize="24sp" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="Chiave Groq" android:textColor="#9FB4C7" />
+        <EditText android:id="@+id/keyGroq" android:layout_width="match_parent" android:layout_height="56dp" android:background="@drawable/input"
+            android:inputType="textPassword" android:textColor="#E8F4FB" android:paddingLeft="20dp" android:paddingRight="20dp" android:singleLine="true" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Chiave Gemini" android:textColor="#9FB4C7" />
+        <EditText android:id="@+id/keyGemini" android:layout_width="match_parent" android:layout_height="56dp" android:background="@drawable/input"
+            android:inputType="textPassword" android:textColor="#E8F4FB" android:paddingLeft="20dp" android:paddingRight="20dp" android:singleLine="true" />
+        <Button android:id="@+id/btnSave" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="24dp"
+            android:background="@drawable/btn" android:text="Salva" android:textColor="#05090F" />
+        <Button android:id="@+id/btnAcc" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="12dp"
+            android:background="@drawable/input" android:text="Attiva il controllo del tablet (accessibilità)" android:textColor="#E8F4FB" />
+    </LinearLayout>
+</ScrollView>

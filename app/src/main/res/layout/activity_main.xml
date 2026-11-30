@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#05090F"
+    android:orientation="horizontal"
+    android:padding="32dp">
+
+    <LinearLayout
+        android:layout_width="220dp"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="DISPOSITIVO" android:textColor="#36D1FF" android:textSize="12sp" android:letterSpacing="0.2" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:background="@drawable/card" android:orientation="vertical" android:padding="16dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Batteria" android:textColor="#9FB4C7" android:textSize="12sp" />
+            <TextView android:id="@+id/tvBattery" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--" android:textColor="#E8F4FB" android:textSize="24sp" android:textStyle="bold" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/cardListen" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:background="@drawable/card" android:orientation="vertical" android:padding="16dp" android:clickable="true">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ascolto (tocca per cambiare)" android:textColor="#9FB4C7" android:textSize="12sp" />
+            <TextView android:id="@+id/tvListen" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--" android:textColor="#36D1FF" android:textSize="24sp" android:textStyle="bold" />
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+        <Button android:id="@+id/btnSettings" android:layout_width="match_parent" android:layout_height="56dp"
+            android:background="@drawable/input" android:text="Impostazioni" android:textColor="#E8F4FB" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingLeft="24dp"
+        android:paddingRight="24dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="JARVIS" android:textColor="#E8F4FB" android:textSize="18sp" android:textStyle="bold" android:letterSpacing="0.4" />
+        <it.lorenzo.jarvis.OrbView android:layout_width="260dp" android:layout_height="260dp" android:layout_marginTop="12dp" />
+        <TextView android:id="@+id/tvTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center" android:text="Ciao Lorenzo, sono in ascolto." android:textColor="#E8F4FB" android:textSize="24sp" />
+        <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="8dp">
+            <TextView android:id="@+id/tvAnswer" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:gravity="center" android:text="Di’ “Jarvis” per iniziare" android:textColor="#9FB4C7" android:textSize="16sp" />
+        </ScrollView>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <EditText android:id="@+id/input" android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1"
+                android:background="@drawable/input" android:hint="Scrivi a Jarvis…" android:textColorHint="#6F8499"
+                android:textColor="#E8F4FB" android:singleLine="true" android:paddingLeft="20dp" android:paddingRight="20dp" />
+            <Button android:id="@+id/btnSend" android:layout_width="wrap_content" android:layout_height="56dp" android:layout_marginLeft="12dp"
+                android:background="@drawable/btn" android:text="Invia" android:textColor="#05090F" android:paddingLeft="24dp" android:paddingRight="24dp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="240dp"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="COSA MI SONO PERSO" android:textColor="#FFB547" android:textSize="12sp" android:letterSpacing="0.2" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+            android:background="@drawable/card" android:orientation="vertical" android:padding="16dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Mail non lette" android:textColor="#9FB4C7" android:textSize="12sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="In arrivo" android:textColor="#E8F4FB" android:textSize="20sp" android:textStyle="bold" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+            android:background="@drawable/card" android:orientation="vertical" android:padding="16dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Sveglie perse" android:textColor="#9FB4C7" android:textSize="12sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="In arrivo" android:textColor="#E8F4FB" android:textSize="20sp" android:textStyle="bold" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+            android:background="@drawable/card" android:orientation="vertical" android:padding="16dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Promemoria" android:textColor="#9FB4C7" android:textSize="12sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="In arrivo" android:textColor="#E8F4FB" android:textSize="20sp" android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
