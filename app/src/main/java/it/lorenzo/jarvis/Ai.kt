@@ -6,7 +6,7 @@ import org.json.JSONObject
 
 // Smistatore: richieste brevi -> Groq, richieste complesse -> Gemini, con passaggio automatico all'altro in caso di errore.
 object Ai {
-    private const val GROQ_MODEL = "llama-3.3-70b-versatile"
+    private const val GROQ_MODEL = "openai/gpt-oss-120b"
     private const val GEMINI_MODEL = "gemini-3.6-flash"
     private const val SYSTEM =
         "Sei Jarvis, assistente personale di Lorenzo. Rispondi sempre in italiano, in modo preciso e conciso, adatto a essere letto ad alta voce."
@@ -18,23 +18,40 @@ object Ai {
         if (groqKey.isEmpty() && gemKey.isEmpty()) return "Mancano le chiavi API. Inseriscile nelle impostazioni."
         val complex = text.length > 80 || heavy.any { text.lowercase().contains(it) }
         val order = if (complex) listOf("gemini", "groq") else listOf("groq", "gemini")
-        var lastErr = ""
+        val errors = ArrayList<String>()
         for (p in order) {
             try {
                 if (p == "groq" && groqKey.isNotEmpty()) return callGroq(groqKey, text)
-                if (p == "gemini" && gemKey.isNotEmpty()) return callGemini(gemKey, text)
+                if (p == "gemini" && gemKey.isNotEmpty()) return withRetry { callGemini(gemKey, text) }
             } catch (e: Exception) {
-                lastErr = e.message ?: "errore"
+                errors.add("${p.replaceFirstChar { it.uppercase() }}: ${(e.message ?: "errore").take(160)}")
             }
         }
-        return "Non riesco a contattare i servizi. $lastErr"
+        return "Non riesco a contattare i servizi. " + errors.joinToString(" | ")
+    }
+
+    // Riprova una volta se il servizio risponde 503 (sovraccarico) o 429 (troppe richieste).
+    private fun <T> withRetry(block: () -> T): T {
+        try {
+            return block()
+        } catch (e: Exception) {
+            val m = e.message ?: ""
+            if (m.startsWith("HTTP 503") || m.startsWith("HTTP 429")) {
+                Thread.sleep(1500)
+                return block()
+            }
+            throw e
+        }
     }
 
     private fun callGroq(key: String, text: String): String {
         val msgs = JSONArray()
             .put(JSONObject().put("role", "system").put("content", SYSTEM))
             .put(JSONObject().put("role", "user").put("content", text))
-        val body = JSONObject().put("model", GROQ_MODEL).put("messages", msgs)
+        val body = JSONObject()
+            .put("model", GROQ_MODEL)
+            .put("reasoning_effort", "low")
+            .put("messages", msgs)
         val r = Http.postJson(
             "https://api.groq.com/openai/v1/chat/completions",
             body.toString(),
